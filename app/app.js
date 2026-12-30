@@ -364,7 +364,8 @@ narrowMedia.addEventListener('change',e=>{
 async function init(){
   try{
     await startStorage();
-    const initial=board().nodes.find(n=>n.item==='idea:sensor')||board().nodes[0];
+    upgradeStudioSensor(project);
+    const initial=board().nodes.find(n=>n.item==='kei_sensor_creature'||n.item==='idea:sensor')||board().nodes[0];
     if(innerWidth>=1080){ui.selected=initial?.id;ui.inspector=initial?'item':'board';}
     if(location.hash==='#gallery')navigate('gallery');else render(true);
     if(remote)setInterval(()=>fetch('/studio/ping',{cache:'no-store'}).catch(()=>{}),40000);

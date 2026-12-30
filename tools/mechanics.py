@@ -26,6 +26,8 @@ ACTION_GROUPS = [
     ('星环传送','kei_star_orb','STAR_ORB'),
     ('星环传送','kei_star_gate','STAR_GATE'),
     ('自动化','kei_logic_wires_item','AUTOMATION_CONFIG'),
+    ('自动化','kei_sensor_creature','CREATURE_SENSOR_OPEN'),
+    ('自动化','kei_sensor_power','POWER_SENSOR_OPEN'),
     ('自动化','kei_sensor_cycle','CYCLE_SENSOR_OPEN'),
     ('自动化','kei_sensor_time','TIME_SENSOR_OPEN'),
     ('自动化','kei_sensor_temperature','TEMPERATURE_SENSOR_OPEN'),

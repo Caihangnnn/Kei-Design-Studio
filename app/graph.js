@@ -21,6 +21,7 @@ function nodeArt(n,v){
 function nodeCaption(n,v) {
   if(n.subtitle)return n.subtitle;
   if(isBundle(v))return (v.products||[]).length+' 种材料';
+  if(v.power===0&&v.extra?.接口)return v.extra.接口;
   if(v.power!=null)return prettyPower(Math.abs(v.power))+(v.power<0?' 发电':'');
   return v.sub||v.kind;
 }
@@ -35,7 +36,7 @@ function nodeInterior(n){
     ${isNote?`<strong>${h(title)}</strong><p>${h(v.summary||'在右侧写下设计想法…')}</p>`:
     `<div class="n-art">${nodeArt(n,v)}</div>
     <strong title="${h(title)}">${h(nonempty(title))}</strong>
-    <div class="n-sub">${v.power!=null&&!n.subtitle?ico('zap',13):''}${h(footer)}</div>`}
+    <div class="n-sub">${v.power&&!n.subtitle?ico('zap',13):''}${h(footer)}</div>`}
   </div>`;
 }
 // Phones project landscape layouts onto a portrait viewport. Stored coordinates and exports stay unchanged.

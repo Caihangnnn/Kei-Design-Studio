@@ -54,7 +54,7 @@ function itemMain(o){
       ${detailField('科技等级',`<select class="in" data-bind="tier" aria-label="科技等级">${['未指定','一阶科技','二阶科技','三阶科技','四阶科技'].map((k,i)=>fieldOpt(i,k,o.tier||0)).join('')}</select>`)}
     </div>
     <div class="paired">
-    ${detailField('用电类型',`<select class="in" data-bind="energy" aria-label="用电类型">${fieldOpt('use','耗电',power<0?'out':'use')}${fieldOpt('out','发电',power<0?'out':'use')}</select>`)}
+    ${detailField('用电类型',`<select class="in" data-bind="energy" aria-label="用电类型">${fieldOpt('use',power===0?'不耗电':'耗电',power<0?'out':'use')}${fieldOpt('out','发电',power<0?'out':'use')}</select>`)}
     ${detailField('额定功率',`<div class="unit">${inp('power',power===''?'':Math.abs(power),'未设定','type="number" min="0" step="any"')}<span>W</span></div>`)}
     </div>`:''}
     ${props?extraFields(o):''}
@@ -253,6 +253,7 @@ function updateField(el) {
       node()[k==='instanceNotes'?'notes':k]=k==='qty'?clamp(Math.trunc(Number(v)),1,9999):v;
     }else if(k==='power'||k==='energy'){
       const input=$('#details [data-bind="power"]'),direction=$('#details [data-bind="energy"]');
+      direction.options[0].textContent=input.value!==''&&Number(input.value)===0?'不耗电':'耗电';
       changeProp(id,'power',input.value===''?null:(direction.value==='out'?-1:1)*Number(input.value));
     }else if(k==='outcome'){
       const values={...o.outcomes};

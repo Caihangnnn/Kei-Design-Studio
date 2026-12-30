@@ -9,6 +9,7 @@ from PIL import Image
 from labels import parameter_label
 from mechanics import append_mechanics
 from drone_icons import drone_icons
+from control_previews import render_control
 from functools import lru_cache
 
 HOME = Path(__file__).resolve().parents[1]
@@ -97,7 +98,11 @@ def get_assets():
     if (MOD/'anim/kei_holo_lures.zip').exists():
         archives.extend([Path('kei_salt_lure.zip'),Path('kei_meat_lure.zip')])
     for z in sorted(archives):
-        f=WIKI/'anims'/(z.stem+'.webp')
+        key=z.stem.lower()
+        f=WIKI/'anims'/(key+'.webp')
+        if z.stem in ('kei_sensor_creature','kei_sensor_power','kei_smart_breaker'):
+            f=OUT/'renders'/f.name
+            render_control(z,f,tex)
         if f.is_file():
             dst=OUT/'renders'/f.name
             dst.parent.mkdir(exist_ok=True,parents=True)
@@ -106,8 +111,8 @@ def get_assets():
             img=Image.open(f).convert('RGBA')
             box=img.getbbox()
             if box:img=img.crop(box)
-            illustrations[z.stem]=export(img,'stills',z.stem,320)
-            previews[z.stem]='media/renders/'+dst.name
+            illustrations[key]=export(img,'stills',key,320)
+            previews[key]='media/renders/'+dst.name
     return icons,previews,illustrations,textures
 def game_names():
     po=REF/'languages/chinese_s.po'
@@ -204,7 +209,7 @@ def source_index(textures,previews):
             data['dims']=' × '.join(str(v) for v in struct.unpack_from('<HH',f.read_bytes(),8))
         if ext=='zip':
             data['clips']=anim_names(f)
-            data['image']=previews.get(f.stem)
+            data['image']=previews.get(f.stem.lower())
         meta.append(clean(data))
     return meta,source
 
@@ -255,6 +260,7 @@ def classify(id,rec):
     if id.startswith("kei_wanderingtradershop_"):return '物品与材料','流浪商人'
     if id.startswith('krr_'):return '工业设备','自动物流'
     if id.startswith('kei_rotor_'):return '无人机','技能' if '_skill_' in id else '强化' if '_upgrade_' in id else '控制'
+    if id=='kei_smart_breaker':return '信号自动化','逻辑与线路'
     if id.startswith(('kei_sensor_','kei_logic_')):return '信号自动化', '传感器' if id.startswith('kei_sensor_') else '逻辑与线路'
     if id.startswith(('kei_utilities_','kei_power_')) and 'reduction' not in id:return '电力系统','输电'
     if id.startswith(('kei_generator_', 'kei_dev_generator','kei_pig_crank','kei_bunny_treadle','kei_rabbit_wheel','kei_solar_panel','kei_wind_turbine','kei_turbine_reef','kei_portable_generator')):return '电力系统','生物发电' if id in ('kei_pig_crank','kei_bunny_treadle','kei_rabbit_wheel') else '发电'
@@ -282,7 +288,11 @@ def related_files(id,src):
     if id=='kei':sources.extend(['scripts/prefabs/character/kei.lua','scripts/kei/config.lua','scripts/kei/speech_kei.lua'])
     if id.startswith('kei_rotor_'):sources+=['scripts/kei/drone/skills.lua','scripts/kei/drone/upgrades.lua']
     if 'wanderingtrader' in id:sources.append('scripts/kei/integrations/wanderingtrader.lua')
-    if id.startswith(('kei_logic_','kei_sensor_')):sources+=['scripts/kei/power/signal.lua']
+    if id=='kei_sensor_creature':
+        sources+=['scripts/kei/power/creature_sensor.lua','scripts/screens/kei_creature_sensor_screen.lua']
+    if id in ('kei_smart_breaker','kei_sensor_power'):
+        sources+=['scripts/kei/power/system.lua','scripts/kei/power/automation.lua']
+    if id=='kei_smart_breaker' or id.startswith(('kei_logic_','kei_sensor_')):sources+=['scripts/kei/power/signal.lua']
     if id.startswith('kei_ore_'):sources+=['scripts/kei/ore/catalog.lua']
     if id.startswith('kei_task_book'):sources+=['scripts/kei/taskbook/defs.lua','scripts/components/kei_taskbook.lua']
     if id.startswith('kei_mini_alice'):sources+=['scripts/kei/mini_alice.lua']
@@ -381,6 +391,20 @@ def build():
             spec=d['rover']
             extra.update({'范围':str(spec['RADIUS']/4).removesuffix('.0')+' 块地皮','货位':spec['BAYS'],'电池容量':spec['CAPACITY'],'充电功率':str(spec['CHARGE'])+' W'})
             if id=='krr_rover':summary='响应拾遗充电站的工作设置，收集散落物资、归箱、采矿、伐木和种树。'
+        if id in ('kei_sensor_creature','kei_sensor_power','kei_smart_breaker'):
+            rates[id]=0
+            links.append('kei_logic_wires_item')
+            if id=='kei_sensor_creature':
+                summary='放置后自动统计附近的活体，无需电线。接信号线即可控制设备。'
+                extra.update({'接口':'仅信号输出','检测对象':'全部生物 / 仅玩家 / 非玩家生物 / 仅野生生物',
+                    '指定物种':'输入物种 ID 或从附近选择，留空不限','检测半径':'默认 2 格地皮，可设 1～10 格',
+                    '触发数量':'默认 ≥ 1，范围 1～999','复位数量':'默认 ≤ 0，须低于触发数量',
+                    '信号保持':'数量在两阈值之间时保持上一次信号'})
+            elif id=='kei_sensor_power':
+                extra.update({'接口':'电线 + 信号输出','负载阈值':'默认 500 W，可设 0～20000 W',
+                    '输出规则':'线路负载高于阈值发绿，否则发红'})
+            else:
+                extra.update({'接口':'电线 + 信号输入','通断规则':'红信号断开，绿信号或未接信号线时接通'})
         if id=='kei_em_turret':extra.update({'待机功率':'50 W','蓄能时间':'2 ~ 10 秒','搜索半径':'5 块地皮'})
         if id=='kei_backupbody':
             sources=['scripts/kei/growth/backup_body.lua','scripts/prefabs/character/kei.lua','scripts/kei/config.lua',*sources]

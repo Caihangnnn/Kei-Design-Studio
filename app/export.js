@@ -53,7 +53,7 @@ function paramMarkdown(){
 function embedSources(){
   if(window.KEI_EMBEDS)return Promise.resolve();
   return new Promise((resolve,reject)=>{
-    const tag=document.createElement('script');tag.src='data/embeds.js';tag.onload=resolve;tag.onerror=()=>reject(new Error('图片索引缺失，请先同步资料'));document.head.append(tag);
+    const tag=document.createElement('script');tag.src='data/embeds.js?v=3b31796';tag.onload=resolve;tag.onerror=()=>reject(new Error('图片索引缺失，请先同步资料'));document.head.append(tag);
   });
 }
 function shortText(text,limit){

@@ -44,6 +44,12 @@ def test(url,browser,local=False):
         assert ev("project.ideas.every(o=>['links','pre','unlocks','products'].every(f=>(o[f]||[]).every(base)))")
         assert ev('collection.items.every(x=>!!cardHTML(x)&&!!itemMain(x)&&!!itemSource(x))')
         assert ev('allItems().every(o=>Object.hasOwn(GLYPHS,iconName(o)))')
+        if ev("originals.has('kei_sensor_creature')"):
+            assert ev("node().item==='kei_sensor_creature' && item(node().item).power===0")
+            assert ev("document.querySelector('#details [data-bind=energy]').selectedOptions[0].textContent==='不耗电'")
+            assert ev("stats({nodes:[node()]}).input===0 && stats({nodes:[node()]}).mats.length===3")
+            assert ev("project.boards.every(b=>b.edges.every(e=>e.type!=='power'||!b.nodes.some(n=>n.item==='kei_sensor_creature'&&[e.from,e.to].includes(n.id))))")
+            assert ev("['kei_sensor_creature','kei_sensor_power','kei_smart_breaker'].every(id=>item(id).anim&&item('tech:kei_sensors').unlocks.includes(id))")
         initial=ev('JSON.stringify(project)')
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
         page.set_viewport_size({'width':390,'height':844})

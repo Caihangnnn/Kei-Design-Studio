@@ -209,7 +209,7 @@ async function loadImage(file){
 }
 function importProject(data){
   try{
-    const next=validate(data.project||data);
+    const next=upgradeStudioSensor(validate(data.project||data));
     confirmAction('载入设计稿',`将载入 ${next.boards.length} 个画布、${next.ideas.length} 条自定义记录，并替换当前工作区。会先下载当前内容的 JSON 备份，载入后也可撤销。`,'备份并载入',()=>{
       backup();checkpoint();project=next;openBoard(next.active);saveSoon();notify('已载入设计稿');
     },false);
