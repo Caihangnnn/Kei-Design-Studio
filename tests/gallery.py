@@ -22,7 +22,20 @@ def run(browser, width):
         route.fulfill(json=data, headers={"Access-Control-Allow-Origin": "*"})
 
     page.route(FEED+"**", feed)
+    page.goto((ROOT/"index.html").as_uri())
+    page.locator('[data-do="export-menu"]').click()
+    with page.expect_download() as menu:
+        page.locator('#float [data-do="gallery-export"]').click()
+    assert menu.value.suggested_filename.endswith(".json")
+    exported = json.loads(menu.value.path().read_bytes())
+    if width >= 1080:
+        page.locator('[data-do="overview"]').first.click()
+        with page.expect_download() as detail:
+            page.locator('#details [data-do="gallery-export"]').click()
+        assert detail.value.suggested_filename.endswith(".json")
+        assert json.loads(detail.value.path().read_bytes()) == exported
     page.goto((ROOT/"index.html").as_uri()+"#gallery")
+    page.reload()
     page.get_by_text("暂时还没有公开投稿").wait_for()
     original = page.evaluate("JSON.stringify(project)")
     click = lambda name: page.locator(f'[data-do="{name}"]').first.click()
@@ -30,6 +43,7 @@ def run(browser, width):
     with page.expect_download() as dl:
         click("gallery-export")
     payload.update(json.loads(dl.value.path().read_bytes()))
+    assert payload == exported
     assert len(payload["project"]["boards"]) == 1
     click("gallery-code")
     page.wait_for_selector("[data-code]")

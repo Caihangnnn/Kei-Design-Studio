@@ -120,7 +120,8 @@ async function act(action,el){
     case 'backups':return backupsDialog();
     case 'load-revision':return importProject(await request('/studio/history/'+encodeURIComponent(id)));
     case 'export-menu':return openMenu(el,
-      '<div class="menu-label">当前画布</div>'+menuLine('png','image','导出 PNG 图片')+menuLine('svg','shapes','导出 SVG 矢量图')+menuLine('markdown','file-text','导出 Markdown 设计稿')+
+      '<div class="menu-label">当前画布</div>'+menuLine('gallery-export','file-json','投稿设计稿 JSON')+
+      menuLine('png','image','导出 PNG 图片')+menuLine('svg','shapes','导出 SVG 矢量图')+menuLine('markdown','file-text','文字说明 Markdown')+
       '<hr><div class="menu-label">整个工作区</div>'+menuLine('backup','file-json','备份为 JSON')+menuLine('import','upload','载入 JSON')+menuLine('project','database','保存与历史备份'),'right');
     case 'backup':return backup();
     case 'markdown':return markdown();
@@ -133,7 +134,7 @@ async function act(action,el){
     case 'gallery-review':return reviewCode();
     case 'gallery-decode':return decodeCode();
     case 'gallery-submit':return submissionDialog();
-    case 'gallery-export':return downloadFile('凯伊投稿-'+stamp()+'.json',JSON.stringify(submissionProject()));
+    case 'gallery-export':return exportSubmission();
     case 'gallery-code':return submissionCode();
     case 'gallery-copy':return copyCodePart(el);
     case 'gallery-preview':return previewDesign(id);

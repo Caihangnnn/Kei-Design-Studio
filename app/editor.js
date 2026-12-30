@@ -165,7 +165,7 @@ function boardDetails(){
    ${s.research.length?`<section class="fieldset"><h4>研究材料汇总</h4>
    ${s.research.map(m=>`<div class="kv-read"><span>${h(m.name)}</span><span>× ${h(m.amount)}</span></div>`).join('')}</section>`:''}
   </div></div>
-  <div class="detail-foot">${button('board-settings','settings-2','设置')}${button('markdown','file-down','导出设计稿','primary')}</div>`;
+  <div class="detail-foot">${button('board-settings','settings-2','设置')}${button('gallery-export','file-json','导出设计稿 JSON','primary')}</div>`;
 }
 function edgeDetails(e){
   const b=board();

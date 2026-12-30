@@ -88,11 +88,17 @@ function submissionProject(){
   return {format:'kei-studio',project:{schema:1,active:b.id,boards:[b],stars:[],parameters:{},
     ideas:project.ideas.filter(o=>ids.has(o.id)),changes:Object.fromEntries(Object.entries(project.changes).filter(([id])=>ids.has(id)))}};
 }
+function exportSubmission(){
+  const data=JSON.stringify(submissionProject());
+  if(new Blob([data]).size>900*1024)return notify('超过小鲸的 900 KiB 投稿上限，请精简图片后再导出。完整存档请用「备份为 JSON」。','bad',6500);
+  downloadFile('凯伊投稿-'+board().name.slice(0,60)+'-'+stamp()+'.json',data);
+  notify('已导出当前画布 JSON。请检查隐私信息，再回复群文件并 @小鲸 发送「投稿」。','',6000);
+}
 function submissionDialog(){
   showDialog('向小鲸投稿',`<h4>${h(board().name)}</h4>
     <p class="explain">下方只导出当前画布和关联记录。若要分享整个工作区，可用「导出 → 备份为 JSON」。审核通过后文件将公开并保留在 Git 历史中，请先清除私人备注、图片和联系方式。</p>
     <p class="explain">在绑定的 QQ 群发送 JSON（最多 900 KiB），回复该文件并 @小鲸 发送「投稿 kei」。若 QQ 未转发文件，改用投稿码，按顺序逐条 @小鲸 发送。发送「查稿 kei 编号」查看进度。</p>
-    <div class="button-set">${button('gallery-export','download','导出当前画布','primary')}${button('gallery-code','copy','生成投稿码','soft')}</div>
+    <div class="button-set">${button('gallery-export','download','导出设计稿 JSON','primary')}${button('gallery-code','copy','生成投稿码','soft')}</div>
     <div id="codeParts"></div>`);
 }
 async function submissionCode(){
