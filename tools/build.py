@@ -267,7 +267,7 @@ def build():
     recipes={v['id']:v for v in d['recipes']}
     protocols={v['prefab']:(group,v) for group in ['combat','basic','life'] for v in d[group]}
     nodes={v['id']:v for v in d['research']}
-    wanted=set('researchlab researchlab2 researchlab3 researchlab4 spiderden spider spider_warrior spidereggsack silk spidergland monstermeat pigman pigskin meat werepig pighouse poop beefalo beefalowool horn lightninggoat lightninggoathorn goatmilk bee honey stinger honeycomb beebox hound houndstooth redgem bluegem houndmound butterfly butterflywings butter rabbit bunnyman mole treasurechest seeds petals berries carrot twigs log cutgrass'.split())
+    wanted=set('researchlab researchlab2 researchlab3 researchlab4 spiderden spider spider_warrior spidereggsack silk spidergland monstermeat pigman pigskin meat werepig pighouse poop beefalo beefalowool horn lightninggoat lightninggoathorn goatmilk bee honey stinger honeycomb beebox hound houndstooth redgem bluegem houndmound butterfly butterflywings butter rabbit bunnyman mole treasurechest seeds petals berries carrot twigs log cutgrass gestalt gestalt_guard gestalt_guard_evolved alterguardian_phase1_lunarrift_gestalt lunarthrall_plant_gestalt gestalt_cage'.split())
     wanted.update(x['id'] for r in recipes.values() for x in r['ingredients'])
     wanted.update(x for r in nodes.values() for x in r.get('materials',{}))
     wanted.update(x['prefab'] for x in d['ore'].values())
@@ -512,12 +512,20 @@ def build():
         parent='kei_combat_data_cd_'+target
         add('recorder:'+target,row['display_name'].removesuffix('初级')+' · 记录挑战','巨兽记录','记录仪','通过数据记录仪与初级协议发起挑战，关联相应的高级协议。',icon=by_id[row['prefab']].get('icon'),links=['kei_data_recorder',row['prefab'],parent],src=paths)
     append_mechanics(add,by_id,src,d['tuning'],image)
+    vanilla_aliases = {
+        'gestalt': ['月灵'],
+        'gestalt_guard': ['大月灵', '月灵'],
+        'gestalt_guard_evolved': ['敌意月灵', '月灵'],
+        'alterguardian_phase1_lunarrift_gestalt': ['纯粹月灵', '月灵'],
+        'lunarthrall_plant_gestalt': ['入侵型月灵', '亮茄虚影', '月灵'],
+        'gestalt_cage': ['幻灵捕获器', '月灵捕获器'],
+    }
     vanilla_ids = [id for id in sorted(wanted) if id in native or id in vanilla]
     vanilla_counts = collections.Counter(label(id) for id in vanilla_ids)
     for id in vanilla_ids:
         base_name=label(id)
         display_name=disambiguate_variant(base_name,id) if vanilla_counts[base_name]>1 else base_name
-        add(ref(id),display_name,'原版参照','原版素材',aliases=unique([id,base_name if display_name!=base_name else None]),icon=native.get(id))
+        add(ref(id),display_name,'原版参照','原版素材',aliases=unique([id,base_name if display_name!=base_name else None,*vanilla_aliases.get(id,[])]),icon=native.get(id))
     for card in cards:
         id=card['id']
         related=unique(card.get('links',[]))
