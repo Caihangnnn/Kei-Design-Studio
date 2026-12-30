@@ -114,6 +114,46 @@ def game_names():
     if not po.exists():return {}
     data=read(po)
     return {k.lower():v for k,v in re.findall(r'msgctxt "STRINGS\.NAMES\.(\w+)"\nmsgid [^\n]*\nmsgstr "([^"\n]+)"',data)}
+def make_fissure_icon():
+    path=GAME/'anim/nightmare_crack_upper.zip'
+    if not path.is_file():return None
+    import collections
+    with zipfile.ZipFile(path) as pack:
+        atlas=tex(pack.read('atlas-0.tex'))
+    sub=atlas.crop((198,111,355,152))
+    sw,sh=sub.size;sp=sub.load()
+    seen=[[False]*sw for _ in range(sh)]
+    q=collections.deque([(sw//2,sh//2)]);seen[sh//2][sw//2]=True
+    while q:
+        cx,cy=q.popleft()
+        for dy in range(-2,3):
+            for dx in range(-2,3):
+                nx,ny=cx+dx,cy+dy
+                if 0<=nx<sw and 0<=ny<sh and not seen[ny][nx] and sp[nx,ny][3]>10:
+                    seen[ny][nx]=True;q.append((nx,ny))
+    clean_img=Image.new('RGBA',(sw,sh),(0,0,0,0));cp=clean_img.load()
+    for y in range(sh):
+        for x in range(sw):
+            if seen[y][x]:cp[x,y]=sp[x,y]
+    clean_img=clean_img.crop(clean_img.getbbox())
+    gz=atlas.crop((0,15,118,82))
+    counts=[sum(1 for x in range(gz.width) if gz.getpixel((x,y))[3]>10) for y in range(gz.height)]
+    gap=min(range(45,gz.height-1),key=lambda y:counts[y])
+    glow=gz.crop((0,0,gz.width,gap));gp=glow.load()
+    for y in range(glow.height):
+        for x in range(glow.width):
+            r,g,b,a=gp[x,y]
+            if a>0 and (r<120 or (r-g)<25):gp[x,y]=(0,0,0,0)
+    glow=glow.crop(glow.getbbox())
+    canvas=Image.new('RGBA',(192,192),(0,0,0,0))
+    sc=176/clean_img.width;cw,ch=round(clean_img.width*sc),round(clean_img.height*sc)
+    c_img=clean_img.resize((cw,ch),Image.Resampling.LANCZOS)
+    ngw=166;ngh=round(glow.height*(ngw/glow.width))
+    g_img=glow.resize((ngw,ngh),Image.Resampling.LANCZOS)
+    r,g,b,a=g_img.split();g_img=Image.merge('RGBA',(r,g,b,a.point(lambda v:int(v*0.42))))
+    canvas.alpha_composite(g_img,((192-ngw)//2,(192-ch)//2-ngh+24))
+    canvas.alpha_composite(c_img,((192-cw)//2,(192-ch)//2+12))
+    return export(canvas,'game','fissure',192)
 def game_icons(wanted):
     result={}
     path=GAME/'databundles/images.zip'
@@ -267,7 +307,7 @@ def build():
     recipes={v['id']:v for v in d['recipes']}
     protocols={v['prefab']:(group,v) for group in ['combat','basic','life'] for v in d[group]}
     nodes={v['id']:v for v in d['research']}
-    wanted=set('researchlab researchlab2 researchlab3 researchlab4 spiderden spider spider_warrior spidereggsack silk spidergland monstermeat pigman pigskin meat werepig pighouse poop beefalo beefalowool horn lightninggoat lightninggoathorn goatmilk bee honey stinger honeycomb beebox hound houndstooth redgem bluegem houndmound butterfly butterflywings butter rabbit bunnyman mole treasurechest seeds petals berries carrot twigs log cutgrass gestalt gestalt_guard gestalt_guard_evolved alterguardian_phase1_lunarrift_gestalt lunarthrall_plant_gestalt gestalt_cage antlion_sinkhole'.split())
+    wanted=set('researchlab researchlab2 researchlab3 researchlab4 spiderden spider spider_warrior spidereggsack silk spidergland monstermeat pigman pigskin meat werepig pighouse poop beefalo beefalowool horn lightninggoat lightninggoathorn goatmilk bee honey stinger honeycomb beebox hound houndstooth redgem bluegem houndmound butterfly butterflywings butter rabbit bunnyman mole treasurechest seeds petals berries carrot twigs log cutgrass gestalt gestalt_guard gestalt_guard_evolved alterguardian_phase1_lunarrift_gestalt lunarthrall_plant_gestalt gestalt_cage antlion_sinkhole shadowrift_portal'.split())
     wanted.update(x['id'] for r in recipes.values() for x in r['ingredients'])
     wanted.update(x for r in nodes.values() for x in r.get('materials',{}))
     wanted.update(x['prefab'] for x in d['ore'].values())
@@ -277,6 +317,8 @@ def build():
     for id in list(wanted):
         if id in names or not id or id.startswith('kei_'):wanted.remove(id)
     native=game_icons(wanted|{'rock_avocado_fruit_ripe'})
+    fissure_icon=make_fissure_icon()
+    if fissure_icon:native['fissure']=fissure_icon
     for alias, base in {'rock_avocado_fruit':'rock_avocado_fruit_ripe','rock_flintless_low':'rock_flintless',
                         'rock_flintless_med':'rock_flintless','rubble':'rocks'}.items():
         if alias in wanted and base in native:native.setdefault(alias,native[base])
@@ -520,13 +562,16 @@ def build():
         'lunarthrall_plant_gestalt': ['入侵型月灵', '亮茄虚影', '月灵'],
         'gestalt_cage': ['幻灵捕获器', '月灵捕获器'],
         'antlion_sinkhole': ['陷坑', '蚁狮陷坑', '天坑'],
+        'shadowrift_portal': ['裂隙'],
     }
     vanilla_ids = [id for id in sorted(wanted) if id in native or id in vanilla]
     vanilla_counts = collections.Counter(label(id) for id in vanilla_ids)
     for id in vanilla_ids:
         base_name=label(id)
-        display_name=disambiguate_variant(base_name,id) if vanilla_counts[base_name]>1 else base_name
+        display_name='暗影裂隙' if id=='shadowrift_portal' else disambiguate_variant(base_name,id) if vanilla_counts[base_name]>1 else base_name
         add(ref(id),display_name,'原版参照','原版素材',aliases=unique([id,base_name if display_name!=base_name else None,*vanilla_aliases.get(id,[])]),icon=native.get(id))
+    if 'fissure' in native:
+        add(ref('fissure'),'梦魇裂缝','原版参照','原版素材',aliases=['fissure','fissure_lower','梦魇裂隙','地下梦魇裂缝'],icon=native['fissure'],links=['kei_oil_well'])
     for card in cards:
         id=card['id']
         related=unique(card.get('links',[]))
