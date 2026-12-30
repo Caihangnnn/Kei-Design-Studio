@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>凯伊设计室 · 工业革命</title>
+<link rel="icon" href="app/mark.svg">
+<link rel="stylesheet" href="app/base.css">
+<link rel="stylesheet" href="app/graph.css">
+<link rel="stylesheet" href="app/views.css">
+<link rel="stylesheet" href="app/responsive.css">
+</head>
+<body>
+<div id="studio">
+  <aside id="rail" aria-label="工作空间"></aside>
+  <div id="workspace">
+    <header id="top"></header>
+    <div id="split"><main id="main"><div class="loading">正在打开凯伊设计室…</div></main><aside id="details" aria-label="检查器" hidden></aside></div>
+  </div>
+</div>
+<div id="float"></div>
+<dialog id="modal"></dialog>
+<div id="notices" role="status" aria-live="polite"></div>
+<input type="file" id="openProject" accept=".json,application/json" hidden>
+<input type="file" id="openImage" accept="image/png,image/jpeg,image/webp" hidden>
+<noscript>请使用启用 JavaScript 的浏览器打开本工作台。</noscript>
+<script src="app/icons.js"></script>
+<script src="data/catalog.js"></script>
+<script src="data/sources.js"></script>
+<script src="app/seed.js"></script>
+<script src="app/core.js"></script>
+<script src="app/graph.js"></script>
+<script src="app/views.js"></script>
+<script src="app/editor.js"></script>
+<script src="app/dialogs.js"></script>
+<script src="app/export.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

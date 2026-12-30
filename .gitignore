@@ -1,0 +1,13 @@
+# Local user workspace and automatic backups (never publish personal drafts)
+workspace/
+*.tmp
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

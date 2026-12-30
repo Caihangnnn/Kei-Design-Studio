@@ -1,0 +1,129 @@
+@media(min-width:1700px){
+  :root{--header:74px}
+  #details{--pad:25px}.rail-nav button{height:43px} .board-choice{height:40px}
+  .n-inner>strong{font-size:16px}
+  .page{padding:35px 38px}.library-grid{grid-template-columns:repeat(auto-fill,minmax(207px,1fr))}
+  .lib-picture{height:151px}.lib-picture>div{height:109px}
+}
+@media(max-width:1340px){
+  #details{--pad:18px}
+  #top{padding:0 16px}.crumbs{gap:8px}.controls{gap:8px}.find-top{margin-right:0}
+  .save-state span{display:none}
+  .tools{left:18px;top:18px}.zoom{bottom:18px;left:18px}
+  #legend{right:18px;bottom:18px}
+  #boardStats{top:20px;right:18px}
+  .brand{padding-left:16px}
+  .mod-name{padding-left:1px}.side-art img{left:48%;height:149px;width:149px;top:-6px}
+  .rail-foot{padding:0 11px 7px}
+}
+@media(max-width:1170px){
+  :root{--header:62px;--rail:187px;--inspector:285px}
+  .controls .find-top{width:34px;padding:0;justify-content:center;background:white;border:none}
+  .find-top span,.find-top kbd{display:none}.controls .history{gap:0}
+  .detail-title{gap:10px}.editor-thumb{height:52px;width:52px}.record-name{font-size:16px}
+  .detail-form{gap:15px}.editor-tabs{gap:20px}
+  .brand strong{font-size:16px}.brand small{font-size:8.5px}
+}
+@media(max-height:805px){
+  :root{--header:59px}
+  .rail-content{padding-top:3px}.rail-kicker{margin-top:6px;margin-bottom:6px}
+  .rail-nav button{min-height:35px;font-size:13.5px}
+  .rail-rule{margin:11px 8px 6px}
+  .board-choice{height:31px}.rail-nav,#boardList{gap:2px}
+  .side-art{height:78px}.studio-info{min-height:78px}
+  .help-link{margin-top:4px;padding-block:6px}
+  .detail-head{min-height:47px}.detail-title{padding-top:14px;padding-bottom:6px}
+  .detail-form{padding-top:16px;gap:15px}.editor-tabs button{padding:11px 1px}
+  .detail-foot{min-height:58px;padding-block:10px}
+  .modal-content{padding-block:15px}
+}
+@media(max-width:1079px){
+  :root{--rail:225px;--inspector:303px}
+  #rail{position:absolute;inset:0 auto 0 0;width:var(--rail);z-index:15;box-shadow:0 18px 48px #24325626}
+  .with-rail #studio:after{content:"";position:absolute;inset:0;background:#18265025;z-index:14}
+  .brand [data-mobile]{display:flex;margin-left:auto}
+  .page-head h1{font-size:22px}
+}
+@media(max-width:900px){
+  :root{--inspector:min(353px,88vw)}
+  #details{position:absolute;top:var(--header);right:0;bottom:0;z-index:9;box-shadow:-6px 5px 25px #28346014}
+  .controls .sep,.crumbs .sep{display:none}
+  .page{padding:22px 18px 38px}
+  .library-grid{grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:11px}
+  .lib-tools{gap:7px}
+  .seg button{padding-inline:9px}
+}
+@media(max-width:735px){
+  :root{--header:56px}
+  .crumbs .path-label,.path-arrow,.save-state span{display:none}
+  #top{padding:0 10px;gap:4px}.controls,.crumbs{gap:4px}.controls .ib{width:29px}.controls .btn{padding:0 10px;height:33px}
+  .controls .top-export{font-size:0;gap:0;width:34px;padding:0;border-color:transparent;box-shadow:none}
+  .crumbs strong{font-size:15px}.save-state{width:24px;height:28px;padding:0}
+  .find-top{max-width:30px}
+  .files-page{grid-template-columns:185px minmax(0,1fr)}
+  .file-path,.code-bar{padding:10px 11px}
+  #filelist summary,#filelist button{font-size:11px}
+  #filelist button{padding-left:11px}
+  .param-header,.param-row{grid-template-columns:minmax(110px,1fr) minmax(50px,12%) 100px 58px;padding:12px 10px;gap:7px}
+  .param-row .row{gap:1px}
+  .param-row .ib{width:27px}
+  .scopes{order:3}
+  .page-head{margin-bottom:17px}
+  .page-head .row,.page-head .searchbox{width:100%}
+  .file-controls{padding-inline:6px}
+  .files-tree .searchbox{margin:0 7px 7px}
+}
+@media(max-width:560px){
+  #legend{gap:8px;right:4px;font-size:10px;max-width:43%;flex-wrap:wrap;bottom:14px}
+  .legend-entry{font-size:10px;gap:4px}.legend-entry i{width:14px}
+  .zoom{left:10px;bottom:12px}.tools{left:10px;top:12px}
+  .floatbar .ib{width:28px;height:28px}.floatbar .sep{margin:0 1px}
+  #boardStats{right:10px;top:13px}.meter span{display:none}.meter{height:36px}
+  .modal-content{padding:16px}
+  .picker-head{gap:6px}.picker-head .btn{padding:0 9px}
+  .tabbar{gap:14px}.modal-title{padding:13px 15px}
+  .choice-list .chip{display:none}
+  .palette{gap:8px}.symbol-list{gap:3px}
+  .controls .btn.primary{font-size:0;gap:0;width:34px}
+  .save-state:not(.bad){display:none}
+  .controls>.history{gap:0}.controls .ib{width:26px}
+  .page{padding:17px 13px 32px}.page-head p{font-size:12px}
+  .lib-copy{padding:10px}.lib-copy strong{font-size:13px}.lib-copy small{font-size:11px}
+  .lib-picture{height:116px}
+  .lib-picture>div{height:72px}
+  .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chips{gap:5px}.chips button{gap:4px;font-size:11.5px;padding:6px 8px}
+  .seg button{min-width:39px}.lib-tools .searchbox{min-width:160px}
+  .lib-row{gap:7px;padding:8px}
+  .lib-row>.rowtype,.lib-row>small,.lib-row>.state{display:none}
+  .param-header,.param-row{grid-template-columns:minmax(105px,1fr) 45px 71px 26px;padding:8px;gap:4px;font-size:11px}
+  .param-row code{font-size:10px}
+  .param-row>.row{flex-direction:column}
+  .param-row input{padding:4px}
+  .files-page{display:flex;flex-direction:column;overflow:hidden}
+  .files-tree{height:35%;flex:0 0 35%}
+  .files-tree h3{display:none}
+  .files-tree .searchbox{margin:6px 12px 1px;height:32px}
+  .file-controls{padding:0 10px 3px}
+  #preview{flex:1;border-top:1px solid var(--border)}
+  .file-path b{font-size:13px}.file-path span{font-size:11px}
+  #lines{font-size:12px}
+  .code-line:before{width:32px}
+  .kanban{grid-template-columns:repeat(4,78vw);scroll-snap-type:x proximity}
+  .lane{scroll-snap-align:start}
+}
+@media(max-width:360px){
+  .controls .history{display:none}
+  #legend{display:none}
+  .tools .ib{width:24px}
+  .controls .btn.primary{width:32px}
+}
+@container(max-width:800px){
+  .library-grid{gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(165px,44%),1fr))}
+  .lib-row .rowtype{display:none}
+  .param-header{top:-17px}
+  .tech-grid{grid-template-columns:repeat(auto-fill,minmax(min(180px,98%),1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+}
