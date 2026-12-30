@@ -267,7 +267,7 @@ def build():
     recipes={v['id']:v for v in d['recipes']}
     protocols={v['prefab']:(group,v) for group in ['combat','basic','life'] for v in d[group]}
     nodes={v['id']:v for v in d['research']}
-    wanted=set('researchlab researchlab2 researchlab3 researchlab4 spiderden spider spider_warrior spidereggsack silk spidergland monstermeat pigman pigskin meat werepig pighouse poop beefalo beefalowool horn lightninggoat lightninggoathorn goatmilk bee honey stinger honeycomb beebox hound houndstooth redgem bluegem houndmound butterfly butterflywings butter rabbit bunnyman mole treasurechest seeds petals berries carrot twigs log cutgrass gestalt gestalt_guard gestalt_guard_evolved alterguardian_phase1_lunarrift_gestalt lunarthrall_plant_gestalt gestalt_cage'.split())
+    wanted=set('researchlab researchlab2 researchlab3 researchlab4 spiderden spider spider_warrior spidereggsack silk spidergland monstermeat pigman pigskin meat werepig pighouse poop beefalo beefalowool horn lightninggoat lightninggoathorn goatmilk bee honey stinger honeycomb beebox hound houndstooth redgem bluegem houndmound butterfly butterflywings butter rabbit bunnyman mole treasurechest seeds petals berries carrot twigs log cutgrass gestalt gestalt_guard gestalt_guard_evolved alterguardian_phase1_lunarrift_gestalt lunarthrall_plant_gestalt gestalt_cage antlion_sinkhole'.split())
     wanted.update(x['id'] for r in recipes.values() for x in r['ingredients'])
     wanted.update(x for r in nodes.values() for x in r.get('materials',{}))
     wanted.update(x['prefab'] for x in d['ore'].values())
@@ -519,6 +519,7 @@ def build():
         'alterguardian_phase1_lunarrift_gestalt': ['纯粹月灵', '月灵'],
         'lunarthrall_plant_gestalt': ['入侵型月灵', '亮茄虚影', '月灵'],
         'gestalt_cage': ['幻灵捕获器', '月灵捕获器'],
+        'antlion_sinkhole': ['陷坑', '蚁狮陷坑', '天坑'],
     }
     vanilla_ids = [id for id in sorted(wanted) if id in native or id in vanilla]
     vanilla_counts = collections.Counter(label(id) for id in vanilla_ids)
