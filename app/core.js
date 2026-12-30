@@ -10,7 +10,7 @@ const colors=['#5465ec','#7462d8','#26a38a','#579ad9','#d97885','#d69b38','#57a4
 const kinds={
  '工业设备':'factory','电力系统':'zap','信号自动化':'circuit-board','农业与基因':'sprout','协议':'disc-3','物品与材料':'package','角色与成长':'sparkles','无人机':'bot','巨兽记录':'swords','矿物样本':'gem','外观':'palette','科技研究':'flask-conical','交互动作':'mouse-pointer-2','模组设置':'sliders-horizontal','原版参照':'paw-print','产物组合':'boxes','生物':'rabbit','设计笔记':'sticky-note','其他':'shapes'
 };
-const modes={board:['workflow','设计画布'],ideas:['lightbulb','构思看板'],catalog:['boxes','内容图鉴'],tech:['network','科技研究'],params:['sliders-horizontal','数值参数'],files:['folder-open','项目文件']};
+const modes={board:['workflow','设计画布'],ideas:['lightbulb','构思看板'],catalog:['boxes','内容图鉴'],tech:['network','科技研究'],params:['sliders-horizontal','数值参数'],files:['folder-open','项目文件'],gallery:['shapes','群友投稿']};
 const stages=['灵感','设计中','待验证','已定稿'];
 const flows={flow:['物资流','#6574dd'],signal:['控制信号','#159b85'],power:['电力','#e49733'],note:['关联','#909bad']};
 const collection=window.KEI_DATA, meta=collection.meta, sourceText=window.KEI_SOURCES;

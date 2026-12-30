@@ -146,7 +146,7 @@ def test(url,browser,local=False):
                 assert 'svg' in ElementTree.fromstring(raw).tag
             if action=='markdown':assert '开关信号' in raw.decode('utf8')
         page.locator('#openProject').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
-        assert page.locator('#notices').get_by_text('无法载入',exact=False).count()==1
+        page.locator('#notices').get_by_text('无法载入',exact=False).wait_for()
         assert ev('validate(project).schema')==1
         page.locator('#openProject').set_input_files({'name':'ok.json','mimeType':'application/json','buffer':initial.encode('utf8')})
         with page.expect_download():click('#modal-form [type=submit]')

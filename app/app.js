@@ -6,9 +6,10 @@ function render(fit=false){
   renderRail();renderTop();
   main.dataset.mode=ui.mode;
   document.title=(ui.mode==='board'?board().name:modes[ui.mode][1])+' · 凯伊设计室';
-  main.innerHTML=({board:graphHTML,catalog:library,ideas:ideasPage,tech:techPage,params:paramsPage,files:filesPage})[ui.mode]();
+  main.innerHTML=({board:graphHTML,catalog:library,ideas:ideasPage,tech:techPage,params:paramsPage,files:filesPage,gallery:galleryPage})[ui.mode]();
   renderDetails();
   if(ui.mode==='board')graphMount(fit||!old);
+  if(ui.mode==='gallery')loadGallery();
   if(ui.mode==='files'){fileList();previewFile();}
   if(ui.mode==='params')showParams();
   refreshLists();
@@ -128,6 +129,16 @@ async function act(action,el){
     case 'param-markdown':return paramMarkdown();
     case 'import':return $('#openProject').click();
     case 'close-dialog':return closeDialog();
+    case 'gallery-refresh':return loadGallery();
+    case 'gallery-review':return reviewCode();
+    case 'gallery-decode':return decodeCode();
+    case 'gallery-submit':return submissionDialog();
+    case 'gallery-export':return downloadFile('凯伊投稿-'+stamp()+'.json',JSON.stringify(submissionProject()));
+    case 'gallery-code':return submissionCode();
+    case 'gallery-copy':return copyCodePart(el);
+    case 'gallery-preview':return previewDesign(id);
+    case 'gallery-download':return saveDesign(id);
+    case 'gallery-import':return importProject(previewData);
     case 'help':return help();
     case 'search':return globalSearch();
     case 'undo':return undo();
@@ -354,7 +365,7 @@ async function init(){
     await startStorage();
     const initial=board().nodes.find(n=>n.item==='idea:sensor')||board().nodes[0];
     if(innerWidth>=1080){ui.selected=initial?.id;ui.inspector=initial?'item':'board';}
-    render(true);
+    if(location.hash==='#gallery')navigate('gallery');else render(true);
     if(remote)setInterval(()=>fetch('/studio/ping',{cache:'no-store'}).catch(()=>{}),40000);
   }catch(e){
     console.error(e);
